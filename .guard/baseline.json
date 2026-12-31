@@ -1,0 +1,23 @@
+{
+  "static": {},
+  "ui": {
+    "a11y-color-contrast": {
+      "lumos-fireworks/@desktop": 6,
+      "lumos-fireworks/@phone": 6,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13/p/atami-sunbeach@desktop": 1,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13/p/atami-sunbeach@phone": 1,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13@desktop": 3,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13@phone": 1,
+      "lumos-fireworks/no-such-page@desktop": 1,
+      "lumos-fireworks/no-such-page@phone": 1
+    },
+    "a11y-label-content-name-mismatch": {
+      "lumos-fireworks/@desktop": 1,
+      "lumos-fireworks/@phone": 1,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13/p/atami-sunbeach@desktop": 7,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13/p/atami-sunbeach@phone": 6,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13@desktop": 7,
+      "lumos-fireworks/e/atami-kaijo-2026-09-13@phone": 7
+    }
+  }
+}
