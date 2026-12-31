@@ -80,6 +80,7 @@ async function visit(browser, origin, ui, route, viewport, shotPath) {
   }
 
   const page = await context.newPage();
+  if (ui.now) await page.clock.setFixedTime(new Date(ui.now));
   page.on('pageerror', (e) => add('page-error', e.message.split('\n')[0]));
   page.on('console', (m) => {
     const text = m.text();
@@ -167,14 +168,17 @@ export async function selfTestUi(guardDir) {
   const browser = await chromium.launch();
   const dir = join(guardDir, 'out');
   mkdirSync(dir, { recursive: true });
-  const at = (path, extra) => visit(browser, server.url, {}, { path, ...extra }, viewports[0], join(dir, 'self-test.png'));
+  const at = (path, extra, ui = {}) => visit(browser, server.url, ui, { path, ...extra }, viewports[0], join(dir, 'self-test.png'));
   try {
     const broken = [
       ...(await at('/broken.html')),
       ...(await at('/moved.html', { see: '이 글은 없음' })),
       ...(await at('/blank.html')),
     ].map((f) => f.check);
-    const clean = await at('/clean.html', { see: '정상 화면' });
+    const clean = [
+      ...(await at('/clean.html', { see: '정상 화면' })),
+      ...(await at('/clean.html', { see: '2001. 2. 3.' }, { now: '2001-02-03T12:00:00+09:00' })),
+    ];
     const missed = expected.filter((e) => !broken.includes(e));
     missed.forEach((m) => console.log(`잡지 못함: ${m}`));
     clean.forEach((c) => console.log(`잘못 잡음: ${c.check} ${c.detail}`));

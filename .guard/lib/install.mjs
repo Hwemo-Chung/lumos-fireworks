@@ -48,7 +48,7 @@ function projectInstall(root, plan) {
 
 // 저장소의 eslint .가 이 폴더까지 읽는다. 저장소의 ESLint 설정을 고치지 않고 빼는 방법은 파일 머리글뿐이다.
 function keepOutOfEslint(guardDir) {
-  const scripts = ['guard.mjs', 'ui.mjs', ...readdirSync(join(guardDir, 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => join('lib', f))];
+  const scripts = ['guard.mjs', 'ui.mjs', 'ui-fixtures/sw.js', ...readdirSync(join(guardDir, 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => join('lib', f))];
   for (const f of scripts.map((p) => join(guardDir, p))) {
     const [, shebang, body] = readFileSync(f, 'utf8').match(/^(#![^\n]*\n)?([\s\S]*)$/);
     if (!body.startsWith(LINT_OFF)) writeFileSync(f, `${shebang ?? ''}${LINT_OFF}${body}`);
