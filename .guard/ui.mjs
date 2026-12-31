@@ -59,8 +59,9 @@ async function visit(browser, origin, ui, route, viewport, shotPath) {
     locale: ui.locale ?? 'ko-KR',
     timezoneId: ui.timezone ?? 'Asia/Seoul',
     reducedMotion: 'reduce',
-    serviceWorkers: 'block',
+    serviceWorkers: ui.mock ? 'block' : 'allow',
   });
+  if (ui.mock) await context.addInitScript(() => delete Navigator.prototype.serviceWorker);
   const found = [];
   const add = (check, detail) => found.push({ check, detail });
   const quiet = (ui.ignoreConsole ?? []).map((p) => new RegExp(p));
@@ -113,9 +114,18 @@ async function visit(browser, origin, ui, route, viewport, shotPath) {
   for (const v of violations.filter((x) => ['critical', 'serious'].includes(x.impact))) {
     for (const n of v.nodes) add(`a11y-${v.id}`, n.slice(0, 160));
   }
-  await page.screenshot({ path: shotPath, fullPage: true });
+  await takePicture(page, shotPath);
   await context.close();
   return found;
+}
+
+async function takePicture(page, path) {
+  for (const fullPage of [true, false]) {
+    const failure = await page.screenshot({ path, fullPage, timeout: 15_000 }).then(() => null, (e) => e);
+    if (!failure) return;
+    if (failure.name !== 'TimeoutError') throw failure;
+  }
+  console.log(`화면이 계속 움직여 사진을 남기지 못했습니다: ${page.url()}`);
 }
 
 async function runApp(root, out, ui) {

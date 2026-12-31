@@ -12,5 +12,8 @@
       <p style="width: 80px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">말줄임표로 줄인 긴 문장은 정상</p>
       <button type="button">저장</button>
     </main>
-  </body>
+    <script>
+    navigator.serviceWorker.register('sw.js').then((registration) => registration.waiting);
+  </script>
+</body>
 </html>
